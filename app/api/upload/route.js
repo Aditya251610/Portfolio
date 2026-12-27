@@ -14,5 +14,5 @@ export const POST = guard(async (request) => {
   const name = `${randomUUID()}.${ext}`
   const r = await supabase(`/storage/v1/object/media/${name}`, { method: 'POST', token: s.token, body, headers: { 'content-type': type, 'cache-control': 'max-age=31536000' } })
   if (!r.ok) return json({ error: 'The picture was not uploaded. Try again.' }, 502)
-  return json({ url: `${process.env.SUPABASE_URL}/storage/v1/object/public/media/${name}` }, 200, { 'set-cookie': s.cookies })
+  return json({ url: `${process.env.SUPABASE_URL}/storage/v1/object/public/media/${name}` })
 })

@@ -3,7 +3,7 @@ import { clearCookies, guard, json, ownerState, readJson, sameOrigin, session, s
 export const GET = guard(async (request) => {
   const s = await session(request)
   const state = s && (await ownerState(s.token))
-  return state ? json({ state }, 200, { 'set-cookie': s.cookies }) : json({ state: 'out' })
+  return state ? json({ state }) : json({ state: 'out' })
 })
 
 // Sign in
@@ -31,7 +31,7 @@ export const PUT = guard(async (request) => {
   if (!r.ok) return json({ error: r.data?.msg || r.data?.message || 'The password was not changed.' }, 400)
   const done = await supabase('/rest/v1/rpc/password_changed', { method: 'POST', token: s.token, body: {} })
   if (!done.ok) return json({ error: 'The password changed. Sign in again with the new one.' }, 502)
-  return json({ state: 'ready' }, 200, { 'set-cookie': s.cookies })
+  return json({ state: 'ready' })
 })
 
 // Sign out
