@@ -36,7 +36,10 @@ export default function Shelf({ wanted }) {
     <section className="sec"><div className="wrap shelf">
       <div className="about">
         <h2>What I build on my own</h2><p className="lead">The same problems as work, minus the meetings.</p>
-        <div className="now" aria-live="polite"><h3 className="big-name">{front.title}</h3><p>{front.summary}</p></div>
+        <div className="now">
+          {wanted.map((p) => <div key={p.slug} aria-hidden="true"><h3 className="big-name">{p.title}</h3><p>{p.summary}</p></div>)}
+          <div aria-live="polite"><h3 className="big-name">{front.title}</h3><p>{front.summary}</p></div>
+        </div>
         <div className="row"><button type="button" className="btn sq" onClick={() => setTurn(turn - 1)} aria-label="Previous project">←</button><button type="button" className="btn sq" onClick={() => setTurn(turn + 1)} aria-label="Next project">→</button><Go href="/projects" className="btn solid">See all projects</Go></div>
       </div>
       <div className="stage" style={{ '--r': `calc(var(--w)*${reach})` }} onPointerDown={(e) => { startX.current = e.clientX; dragged.current = false }} onPointerUp={end} onPointerCancel={() => { startX.current = null }}>

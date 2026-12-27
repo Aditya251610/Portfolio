@@ -2,8 +2,8 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { EMAIL, GITHUB, LINKEDIN } from '@/lib/site'
 import Go from './Go'
+import Platforms from './Platforms'
 
 const TABS = [['/', 'Home'], ['/projects', 'Projects'], ['/blog', 'Blog'], ['/contact', 'Contact']]
 const HUES = { '': 'h-home', projects: 'h-projects', blog: 'h-blog', contact: 'h-contact', captain: 'h-write' }
@@ -38,7 +38,7 @@ export default function Shell({ children }) {
           </div></header>
           <main id="main" tabIndex={-1}>{children}</main>
           <footer className="foot"><div className="wrap">
-            <div className="links"><a href={`mailto:${EMAIL}`}>Email</a><a href={GITHUB} target="_blank" rel="noopener">GitHub</a><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></div>
+            <Platforms names={['gmail', 'github', 'linkedin']} />
             <p className="small">One Piece is by Eiichiro Oda and belongs to him and his publishers. This is a fan’s portfolio with no affiliation, and the bounty is not redeemable.</p>
           </div></footer>
         </div>

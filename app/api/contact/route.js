@@ -5,7 +5,7 @@ const REASONS = {
   bad_email: [400, 'Check the email address, or the snail can\u2019t call back.'],
   bad_subject: [400, 'It needs a subject under 200 characters.'],
   bad_message: [400, 'It needs a message under 5,000 characters.'],
-  too_many: [429, 'The snail is worn out. Try again in an hour, or use the email address below.'],
+  too_many: [429, 'The snail is worn out. Try again in an hour, or use the Gmail link below.'],
 }
 
 export const POST = guard(async (request) => {
@@ -17,6 +17,6 @@ export const POST = guard(async (request) => {
   const hash = ip ? createHash('sha256').update(`${new Date().toISOString().slice(0, 10)}|${ip}`).digest('hex') : ''
   const r = await supabase('/rest/v1/rpc/send_message', { method: 'POST', body: { p_email: String(b.email || ''), p_subject: String(b.subject || ''), p_body: String(b.message || ''), p_ip_hash: hash } })
   if (r.ok) return json({ ok: true, mail: process.env.WEB3FORMS_KEY || undefined }) // this key is public by design
-  const [status, error] = REASONS[r.data?.message] || [502, 'The line dropped. Try again, or use the email address below.']
+  const [status, error] = REASONS[r.data?.message] || [502, 'The line dropped. Try again, or use the Gmail link below.']
   return json({ error }, status)
 })
