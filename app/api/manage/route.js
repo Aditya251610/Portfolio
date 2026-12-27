@@ -49,12 +49,12 @@ const run = (write) => guard(async (request) => {
   if (!Object.hasOwn(FIELDS, table || '')) return json({ error: 'Unknown table.' }, 400)
   const s = await owner(request)
   if (!s) return json({ error: 'You are signed out. Sign in again.' }, 401)
-  const keep = { 'set-cookie': s.cookies }, m = request.method
+  const m = request.method
 
   if (m === 'GET') {
     const order = table === 'projects' ? 'featured.desc,position.asc,created_at.asc' : 'created_at.desc'
     const r = await supabase(`/rest/v1/${table}?select=*&order=${order}`, { token: s.token })
-    return r.ok ? json(r.data, 200, keep) : json({ error: 'Could not load your list.' }, 502, keep)
+    return r.ok ? json(r.data) : json({ error: 'Could not load your list.' }, 502)
   }
   if (m !== 'POST' && !/^[0-9a-f-]{36}$/.test(id || '')) return json({ error: 'Which one?' }, 400)
   let body
@@ -64,10 +64,10 @@ const run = (write) => guard(async (request) => {
     body = clean(table, b)
   }
   const r = await supabase(`/rest/v1/${table}${m === 'POST' ? '' : `?id=eq.${id}`}`, { method: m, token: s.token, body, headers: { prefer: 'return=representation' } })
-  if (!r.ok) return json({ error: explain(r) }, r.status === 409 ? 409 : 400, keep)
-  if (!r.data?.length) return json({ error: 'That one no longer exists. Reload the page.' }, 404, keep)
+  if (!r.ok) return json({ error: explain(r) }, r.status === 409 ? 409 : 400)
+  if (!r.data?.length) return json({ error: 'That one no longer exists. Reload the page.' }, 404)
   revalidatePath('/', 'layout') // rebuild the public pages on their next visit
-  return json(r.data[0], 200, keep)
+  return json(r.data[0])
 })
 
 export const GET = run(false)
