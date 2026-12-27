@@ -25,6 +25,14 @@ a.name,a.tab{text-decoration:none;display:inline-flex;align-items:center}a.name:
 /* the carousel text keeps the height of its longest entry, so the posters stay put */
 .now>*{grid-area:1/1;display:grid;gap:8px;align-content:start}.now>[aria-hidden]{visibility:hidden}
 
+/* the years stay whole while scrolling: no ink wipe across them */
+.strip.story.rv>.panel{animation:none}
+
+/* buttons sit at the bottom of the card, level with the card beside it */
+.quad .txt{display:flex;flex-direction:column;align-items:flex-start}.quad .txt .row{margin-top:auto;padding-top:6px}
+
+.field ::placeholder{color:#6F675C;opacity:1}
+
 /* platform links */
 .links svg{width:20px;height:20px;margin-right:8px;fill:currentColor;flex:none}
 
