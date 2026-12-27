@@ -37,7 +37,10 @@ export const PUT = guard(async (request) => {
 // Sign out
 export const DELETE = guard(async (request) => {
   if (!sameOrigin(request)) return json({ error: 'Not allowed.' }, 403)
-  const s = await session(request)
-  if (s) await supabase('/auth/v1/logout?scope=local', { method: 'POST', token: s.token }).catch(() => {})
+  // This browser is signed out even when Supabase does not answer
+  try {
+    const s = await session(request)
+    if (s) await supabase('/auth/v1/logout?scope=local', { method: 'POST', token: s.token })
+  } catch (e) { console.error(e) }
   return json({ state: 'out' }, 200, { 'set-cookie': clearCookies() })
 })
