@@ -6,6 +6,8 @@ a.name,a.tab{text-decoration:none;display:inline-flex;align-items:center}a.name:
 .big-name{font-size:clamp(23px,2.3cqw,28px)}
 .skip{position:absolute;left:12px;top:-80px;z-index:40;background:var(--ink);color:var(--white);padding:10px 16px;font-weight:700}.skip:focus{top:12px}
 .head.start{justify-items:start}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.txt,.now>*,.blurb,.rows>*{min-width:0;overflow-wrap:anywhere}.txt>*{max-width:100%}.lead-case>.in>*,.wide>.in>*,.quad>.panel>.in>*{min-width:0}
 .term div,.term{white-space:pre}
 .wp .nm span{display:block}
 .quad .art.pictured{align-content:start;background:var(--green);padding:22px 26px 0}.quad .art.pictured img{display:block;width:100%;height:auto;border:4px solid var(--ink);border-bottom:0}

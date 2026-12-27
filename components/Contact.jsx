@@ -31,7 +31,7 @@ export default function Contact() {
       const out = await res.json().catch(() => ({}))
       if (!res.ok || !out.ok) throw new Error(out.error || '')
       // With a mail key set up, a copy also goes out by email. The message is saved either way.
-      if (out.mail) fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ access_key: out.mail, email: f.email, subject: f.subject, message: f.message, from_name: 'Portfolio' }) }).catch(() => {})
+      if (out.mail) fetch('https://api.web3forms.com/submit', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ access_key: out.mail, email: f.email, subject: f.subject, message: f.message, from_name: 'Portfolio' }) }).catch(() => {})
       stop.current = letter(canvas.current)
       setF(EMPTY); setState('sent')
     } catch (err) {

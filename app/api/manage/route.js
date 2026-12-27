@@ -5,11 +5,16 @@ const text = (v, max) => String(v ?? '').trim().slice(0, max)
 const lines = (v, count, max) => (Array.isArray(v) ? v : []).map((x) => String(x).slice(0, max)).filter((x) => x.trim()).slice(0, count)
 const link = (v) => { const s = text(v, 500); return s ? s : null }
 
+// One malformed chart would take down every page that shows it, so only complete ones are kept
+const list = (v, count) => (Array.isArray(v) ? v : []).filter((x) => x && typeof x === 'object').slice(0, count)
+const bar = (b) => ({ label: text(b.label, 12), value: text(b.value, 16), width: Math.min(100, Math.max(0, Number(b.width) || 0)), ...(b.hot ? { hot: true } : {}) })
+const chart = (v) => list(v, 4).map((g) => ({ name: text(g.name, 20), bars: list(g.bars, 4).map(bar) })).filter((g) => g.bars.length)
+
 function art(v) {
   if (!v || typeof v !== 'object') return null
   if (v.type === 'image' && /^(https:\/\/|\/art\/)/.test(v.src || '')) return { type: 'image', src: text(v.src, 500), alt: text(v.alt, 300), w: Number(v.w) || 1200, h: Number(v.h) || 465 }
   if (v.type === 'lines') { const l = lines(v.lines, 6, 60); return l.length ? { type: 'lines', lines: l } : null }
-  if (v.type === 'bars' && Array.isArray(v.groups)) return { type: 'bars', groups: v.groups.slice(0, 4) }
+  if (v.type === 'bars') { const groups = chart(v.groups); return groups.length ? { type: 'bars', groups } : null }
   return null
 }
 
@@ -28,6 +33,7 @@ const FIELDS = {
 function clean(table, body) {
   const out = {}
   for (const [k, f] of Object.entries(FIELDS[table])) if (k in body) out[k] = f(body[k])
+  if (out.published && !out.published_at) out.published_at = new Date().toISOString() // the blog sorts and shows this
   return out
 }
 
