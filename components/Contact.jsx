@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { letter } from '@/lib/effects'
+import Platforms from './Platforms'
 
 const EMPTY = { email: '', subject: '', message: '', website: '' }
 
@@ -34,7 +35,7 @@ export default function Contact() {
       stop.current = letter(canvas.current)
       setF(EMPTY); setState('sent')
     } catch (err) {
-      setError(['', err instanceof TypeError || !err.message ? 'The line dropped. Try again, or use the email address below.' : err.message])
+      setError(['', err instanceof TypeError || !err.message ? 'The line dropped. Try again, or use the Gmail link below.' : err.message])
       setState('writing')
     }
   }
@@ -60,7 +61,7 @@ export default function Contact() {
           </form> : <div className="sentmsg" role="status"><h2>Message sent</h2><p>The snail has passed it on and hung up. It never says goodbye.</p><button type="button" className="btn" onClick={() => setState('writing')}>Write another</button></div>}
         </div></div>
       </div>
-      <div className="links" style={{ marginTop: 28 }}><a href="mailto:aditya.dev2516@gmail.com">aditya.dev2516@gmail.com</a><a href="https://github.com/Aditya251610" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/aditya-sharma-aa0638236" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/devharsh25" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/aditya.sharma2516" target="_blank" rel="noopener">Instagram</a></div>
+      <Platforms names={['gmail', 'github', 'linkedin', 'x', 'instagram']} style={{ marginTop: 28 }} />
     </section>
   )
 }

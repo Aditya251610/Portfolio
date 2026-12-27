@@ -15,6 +15,19 @@ a.name,a.tab{text-decoration:none;display:inline-flex;align-items:center}a.name:
 [aria-disabled=true]{opacity:.6;cursor:progress}
 [aria-invalid=true]{border-color:var(--deep)!important}
 
+/* the fridge on narrow screens: both open doors stay in view, and new text does not move the switches below */
+@container (max-width:760px){.fridge{zoom:.66}.yes .fridge{transform:translateX(12px)}.yes .dr{transform:rotateY(-109deg)}.luffy{width:172px}}
+@container (max-width:600px){.why{min-height:152px}}
+@container (max-width:400px){.why{min-height:166px}}
+@container (max-width:350px){.fridge{zoom:.56}.luffy{width:150px}}
+@container (max-width:330px){.fridge{zoom:.5}.luffy{width:132px}.why{min-height:242px}}
+
+/* the carousel text keeps the height of its longest entry, so the posters stay put */
+.now>*{grid-area:1/1;display:grid;gap:8px;align-content:start}.now>[aria-hidden]{visibility:hidden}
+
+/* platform links */
+.links svg{width:20px;height:20px;margin-right:8px;fill:currentColor;flex:none}
+
 /* blog */
 .st h2 a,.st h3 a{text-decoration:none}.st h2 a:hover,.st h3 a:hover{color:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 .st h2 a::after,.st h3 a::after{content:'';position:absolute;inset:0}.st:has(a:focus-visible){outline:3px solid var(--deep);outline-offset:6px}.st a:focus-visible{outline:none}
