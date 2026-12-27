@@ -1,5 +1,6 @@
 import { Dela_Gothic_One, JetBrains_Mono, Playfair_Display, Zen_Kaku_Gothic_New } from 'next/font/google'
 import Shell from '@/components/Shell'
+import { getPosts } from '@/lib/content'
 import { SITE } from '@/lib/site'
 import './design.css'
 import './site.css'
@@ -22,10 +23,12 @@ export const metadata = {
 
 export const viewport = { themeColor: '#FBF6EA' }
 
-export default function Layout({ children }) {
+export default async function Layout({ children }) {
+  // The Blog tab shows once something is published. If the database is away, show it and let the page explain.
+  const hasBlog = await getPosts().then((posts) => posts.length > 0, () => true)
   return (
     <html lang="en" className={`${display.variable} ${text.variable} ${mono.variable} ${news.variable}`}>
-      <body><Shell>{children}</Shell></body>
+      <body><Shell hasBlog={hasBlog}>{children}</Shell></body>
     </html>
   )
 }

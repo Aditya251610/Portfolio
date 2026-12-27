@@ -52,9 +52,9 @@ export default function Contact() {
         </div></div>
         <div className="panel formbox"><div className={`in${sent ? ' done' : ''}`}>
           {!sent ? <form ref={form} noValidate onSubmit={send}>
-            <label className="field">Your email<input type="email" autoComplete="email" maxLength={200} {...set('email')} /></label>
-            <label className="field">Subject<input type="text" maxLength={200} {...set('subject')} /></label>
-            <label className="field">Message<textarea maxLength={5000} {...set('message')} /></label>
+            <label className="field">Your email<input type="email" required placeholder="you@company.com" autoComplete="email" maxLength={200} {...set('email')} /></label>
+            <label className="field">Subject<input type="text" required placeholder="A role, a project or a question" maxLength={200} {...set('subject')} /></label>
+            <label className="field">Message<textarea required placeholder="What’s it about, and when do you need a reply?" maxLength={5000} {...set('message')} /></label>
             <label className="trap" aria-hidden="true">Website<input type="text" tabIndex={-1} autoComplete="off" {...set('website')} /></label>
             <p className="err" role="alert" id="contact-error">{error?.[1]}</p>
             <div><button type="submit" className="btn solid" aria-disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send message'}</button></div>
