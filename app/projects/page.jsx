@@ -19,7 +19,7 @@ const Panel = ({ p }) => (
 
 const NUMBERS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
 
-export const metadata = { title: 'Projects', description: 'OpenTool, SafePayAI, SwiftToken and the other projects Aditya Sharma has built, with links to the code.' }
+export const metadata = { title: 'Projects', alternates: { canonical: '/projects' }, description: 'OpenTool, SafePayAI, SwiftToken and the other projects Aditya Sharma has built, with links to the code.' }
 
 export default async function Projects() {
   const { wanted, small } = await getProjects()
@@ -29,7 +29,7 @@ export default async function Projects() {
   const count = NUMBERS[wanted.length] || wanted.length
   return (
     <section className="wrap sec">
-      <div className="head"><h1>Most wanted</h1><p className="lead">{count} project{wanted.length === 1 ? '' : 's'} of mine with a price on {wanted.length === 1 ? 'its head' : 'their heads'}.</p></div>
+      <div className="head"><h1>Most wanted</h1><p className="lead">{wanted.length ? `${count} project${wanted.length === 1 ? '' : 's'} of mine with a price on ${wanted.length === 1 ? 'its head' : 'their heads'}.` : 'Nobody is wanted right now.'}</p></div>
       {lead && <LeadProject p={lead} />}
       {wide && <Wide p={second} />}
       {rest.length > 0 && <div className={`quad${rest.length === 4 ? ' four' : ''}`}>{rest.map((p) => <Panel key={p.slug} p={p} />)}</div>}

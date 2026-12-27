@@ -3,7 +3,7 @@ import { By, Paper, Short } from '@/components/News'
 import { getPosts } from '@/lib/content'
 import { story } from '@/lib/post'
 
-export const metadata = { title: 'Blog', description: 'Notes by Aditya Sharma on auth, AI agents and whatever broke that week.' }
+export const metadata = { title: 'Blog', alternates: { canonical: '/blog' }, description: 'Notes by Aditya Sharma on auth, AI agents and whatever broke that week.' }
 
 export default async function Blog() {
   const [lead, ...others] = (await getPosts()).map(story), side = others.slice(0, 2), more = others.slice(2)

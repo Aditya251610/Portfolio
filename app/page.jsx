@@ -8,6 +8,8 @@ import { getProjects } from '@/lib/content'
 
 const STACK = ['Go', 'TypeScript', 'Python', 'MCP', 'OAuth 2.1', 'Kafka', 'Kubernetes', 'Istio', 'OPA', 'gRPC', 'DynamoDB', 'Valkey']
 
+export const metadata = { alternates: { canonical: '/' } }
+
 export default async function Home() {
   const { wanted } = await getProjects()
   return (

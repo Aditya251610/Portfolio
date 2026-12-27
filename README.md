@@ -32,6 +32,23 @@ npm run dev
 
 The owner is a row in `private.owners`. Signing up for an account does not make anyone an owner.
 
+## Set up a new database
+
+1. Run the file in `supabase/migrations/` in the Supabase SQL editor.
+2. Add a user under Authentication, with a temporary password.
+3. Make that user the owner. They have to pick a new password the first time they sign in on `/captain`:
+
+```sql
+insert into private.owners (user_id) select id from auth.users where email = 'you@example.com';
+```
+
+Lost the password? Set a temporary one the same way:
+
+```sql
+update auth.users set encrypted_password = extensions.crypt('a-temporary-password', extensions.gen_salt('bf')) where email = 'you@example.com';
+update private.owners set must_change_password = true;
+```
+
 ## Contact form
 
 Messages are saved in the `messages` table. Set `WEB3FORMS_KEY` in Vercel to get a copy by email too.

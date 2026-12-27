@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { createHmac } from 'node:crypto'
 import { guard, json, readJson, sameOrigin, supabase } from '@/lib/server'
 
 const REASONS = {
@@ -14,7 +14,8 @@ export const POST = guard(async (request) => {
   if (!b) return json({ error: 'The message did not arrive. Try again.' }, 400)
   if (b.website) return json({ ok: true }) // a field people never see, so only bots fill it in
   const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim()
-  const hash = ip ? createHash('sha256').update(`${new Date().toISOString().slice(0, 10)}|${ip}`).digest('hex') : ''
+  // Only for the hourly limit. Keyed, so the address can't be worked out from the stored value by trying them all
+  const hash = ip ? createHmac('sha256', process.env.SUPABASE_PUBLISHABLE_KEY).update(`${new Date().toISOString().slice(0, 10)}|${ip}`).digest('hex') : ''
   const r = await supabase('/rest/v1/rpc/send_message', { method: 'POST', body: { p_email: String(b.email || ''), p_subject: String(b.subject || ''), p_body: String(b.message || ''), p_ip_hash: hash } })
   if (r.ok) return json({ ok: true, mail: process.env.WEB3FORMS_KEY || undefined }) // this key is public by design
   const [status, error] = REASONS[r.data?.message] || [502, 'The line dropped. Try again, or use the Gmail link below.']
